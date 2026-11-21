@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Business data (name, WhatsApp number, packages, prices, areas) lives only in `src/lib/site.ts`; pages read from it so one edit updates the whole site.
+- Sign-ups go through WhatsApp deep links (`whatsappLink`), no backend — keeps the site static and simple.
