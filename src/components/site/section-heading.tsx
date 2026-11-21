@@ -12,9 +12,17 @@ export function SectionHeading({
   center?: boolean;
 }) {
   return (
-    <div className={cn("max-w-2xl space-y-3", center && "mx-auto text-center")}>
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{eyebrow}</p>
-      <h2 className="text-balance-tight text-3xl font-bold md:text-[2.75rem]">{title}</h2>
+    <div className={cn("max-w-2xl space-y-4", center && "mx-auto text-center")}>
+      <p
+        className={cn(
+          "inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.15em] text-primary",
+          center && "mx-auto",
+        )}
+      >
+        <span className="size-1.5 rounded-full bg-primary" />
+        {eyebrow}
+      </p>
+      <h2 className="text-balance-tight block text-3xl font-extrabold md:text-[2.75rem]">{title}</h2>
       {description && <p className="text-base leading-relaxed text-muted-foreground">{description}</p>}
     </div>
   );

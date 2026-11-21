@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Send, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/kontak")({
 });
 
 const selectClass =
-  "flex h-11 w-full rounded-xl border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "flex h-12 w-full rounded-2xl border-2 border-input bg-background px-3 text-sm font-medium shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 function KontakPage() {
   const [name, setName] = useState("");
@@ -47,44 +47,47 @@ function KontakPage() {
   }
 
   return (
-    <section className="bg-hero">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-14 md:pt-20 lg:grid-cols-[1fr_1.1fr]">
+    <section className="relative overflow-hidden bg-hero">
+      <div className="bg-grid-light absolute inset-0" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-14 md:pt-20 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-8">
           <SectionHeading
             eyebrow="Kontak"
-            title="Daftar sekarang, kami bantu sampai online."
+            title="Satu langkah lagi menuju WiFi ngebut."
             description="Isi data singkat di formulir, lalu pesan otomatis terkirim ke WhatsApp kami. Atau hubungi kami langsung."
           />
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-3xl border border-border bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5"
+              className="group rounded-[1.75rem] border-2 border-foreground/10 bg-card p-5 shadow-soft transition-all hover:-translate-y-1 hover:shadow-sticker"
             >
-              <span className="grid size-11 place-items-center rounded-2xl bg-whatsapp text-whatsapp-foreground">
+              <span className="grid size-12 place-items-center rounded-2xl bg-whatsapp text-whatsapp-foreground transition-transform group-hover:-rotate-6">
                 <MessageCircle className="size-5" />
               </span>
-              <p className="mt-4 text-sm text-muted-foreground">WhatsApp</p>
-              <p className="font-bold">{SITE.phoneDisplay}</p>
+              <p className="mt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">WhatsApp</p>
+              <p className="mt-1 font-display text-lg font-extrabold">{SITE.phoneDisplay}</p>
             </a>
             <a
               href={`tel:${SITE.phoneTel}`}
-              className="rounded-3xl border border-border bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5"
+              className="group rounded-[1.75rem] border-2 border-foreground/10 bg-card p-5 shadow-soft transition-all hover:-translate-y-1 hover:shadow-sticker"
             >
-              <span className="grid size-11 place-items-center rounded-2xl bg-secondary text-primary">
+              <span className="grid size-12 place-items-center rounded-2xl bg-secondary text-primary transition-transform group-hover:rotate-6">
                 <Phone className="size-5" />
               </span>
-              <p className="mt-4 text-sm text-muted-foreground">Telepon</p>
-              <p className="font-bold">{SITE.phoneDisplay}</p>
+              <p className="mt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Telepon</p>
+              <p className="mt-1 font-display text-lg font-extrabold">{SITE.phoneDisplay}</p>
             </a>
           </div>
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
-            <p className="text-sm font-semibold">Area yang sudah terjangkau</p>
-            <ul className="mt-3 space-y-2">
+          <div className="rounded-[1.75rem] border-2 border-primary/15 bg-secondary/70 p-6 shadow-soft">
+            <p className="flex items-center gap-2 font-display font-extrabold">
+              <MapPin className="size-5 text-primary" /> Area yang sudah terjangkau
+            </p>
+            <ul className="mt-4 space-y-3">
               {AREAS.map((a) => (
-                <li key={a} className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <MapPin className="size-4 text-primary" /> {a}
+                <li key={a} className="flex items-center gap-2 text-sm font-medium text-secondary-foreground">
+                  <span className="size-2 rounded-full bg-success" /> {a}
                 </li>
               ))}
             </ul>
@@ -93,14 +96,18 @@ function KontakPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-[2rem] border border-border bg-card p-7 shadow-float md:p-9"
+          className="relative space-y-5 rounded-[2rem] border-2 border-primary/20 bg-card p-7 shadow-sticker md:p-9"
         >
+          <Sparkles className="absolute right-7 top-7 size-8 rotate-12 text-primary/25" aria-hidden="true" />
           <div>
-            <h2 className="text-2xl font-bold">Formulir pendaftaran</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Butuh kurang dari 1 menit.</p>
+            <p className="mb-3 inline-flex rounded-full bg-accent px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-accent-foreground">
+              Kurang dari 1 menit
+            </p>
+            <h2 className="pr-10 text-3xl font-extrabold">Gas daftar!</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Isi data di bawah, lanjut ngobrol di WhatsApp.</p>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="name">Nama lengkap</Label>
+            <Label htmlFor="name" className="font-bold">Nama lengkap</Label>
             <Input
               id="name"
               required
@@ -108,11 +115,11 @@ function KontakPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Budi Santoso"
-              className="h-11 rounded-xl"
+              className="h-12 rounded-2xl border-2"
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="area">Area</Label>
+            <Label htmlFor="area" className="font-bold">Area</Label>
             <select id="area" value={area} onChange={(e) => setArea(e.target.value)} className={selectClass}>
               {AREAS.map((a) => (
                 <option key={a} value={a}>{a}</option>
@@ -121,7 +128,7 @@ function KontakPage() {
             </select>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="address">Alamat rumah</Label>
+            <Label htmlFor="address" className="font-bold">Alamat rumah</Label>
             <Input
               id="address"
               required
@@ -129,16 +136,16 @@ function KontakPage() {
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Blok, nomor rumah, RT/RW"
-              className="h-11 rounded-xl"
+              className="h-12 rounded-2xl border-2"
             />
           </div>
           <div className="space-y-2">
-            <Label>Pilih paket</Label>
+            <Label className="font-bold">Pilih paket</Label>
             <div className="grid grid-cols-3 gap-2">
               {PACKAGES.map((p) => (
                 <label
                   key={p.id}
-                  className="cursor-pointer rounded-2xl border border-border p-3 text-center transition-colors has-[:checked]:border-primary has-[:checked]:bg-secondary"
+                  className="cursor-pointer rounded-2xl border-2 border-border p-3 text-center transition-all has-[:checked]:border-primary has-[:checked]:bg-secondary has-[:checked]:shadow-soft"
                 >
                   <input
                     type="radio"
@@ -148,8 +155,8 @@ function KontakPage() {
                     onChange={() => setPackageId(p.id)}
                     className="sr-only"
                   />
-                  <span className="block font-display text-xl font-bold">{p.speedMbps} Mbps</span>
-                  <span className="block text-xs text-muted-foreground">{formatRupiah(p.pricePerMonth)}</span>
+                  <span className="block font-display text-lg font-extrabold sm:text-xl">{p.speedMbps} Mbps</span>
+                  <span className="mt-1 block text-[10px] text-muted-foreground sm:text-xs">{formatRupiah(p.pricePerMonth)}</span>
                 </label>
               ))}
             </div>
@@ -157,7 +164,7 @@ function KontakPage() {
           <Button type="submit" variant="whatsapp" size="xl" className="w-full">
             <Send /> Kirim lewat WhatsApp
           </Button>
-          <p className="text-center text-xs text-muted-foreground">
+          <p className="text-center text-xs leading-relaxed text-muted-foreground">
             Data hanya dikirim ke WhatsApp {SITE.name}, tidak disimpan di website.
           </p>
         </form>

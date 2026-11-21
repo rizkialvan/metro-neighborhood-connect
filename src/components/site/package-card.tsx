@@ -1,4 +1,4 @@
-import { Check, Gauge } from "lucide-react";
+import { ArrowUpRight, Check, Gauge } from "lucide-react";
 import { PACKAGE_INCLUDES, formatRupiah, packageMessage, type Package } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { WhatsAppButton } from "./whatsapp-button";
@@ -8,40 +8,43 @@ export function PackageCard({ pkg }: { pkg: Package }) {
   return (
     <div
       className={cn(
-        "relative flex flex-col rounded-3xl border p-7 transition-all hover:-translate-y-1",
+        "relative flex flex-col rounded-[2rem] border-2 p-7 transition-all duration-300 hover:-translate-y-2",
         popular
-          ? "border-transparent bg-ink text-ink-foreground shadow-float"
-          : "border-border bg-card shadow-soft",
+          ? "border-primary bg-primary text-primary-foreground shadow-elegant md:-rotate-1"
+          : "border-foreground/10 bg-card shadow-soft hover:shadow-sticker",
       )}
     >
       {popular && (
-        <span className="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
-          Paling banyak dipilih
+        <span className="absolute -top-4 left-6 rotate-2 rounded-full border-2 border-primary bg-accent px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-accent-foreground shadow-soft">
+          Paling laris
         </span>
       )}
       <div className="flex items-center justify-between">
-        <p className={cn("text-sm font-semibold", popular ? "text-ink-muted" : "text-muted-foreground")}>
+        <p className={cn("text-xs font-extrabold uppercase tracking-[0.16em]", popular ? "text-primary-foreground/70" : "text-primary")}>
           Paket {pkg.label}
         </p>
-        <Gauge className={cn("size-5", popular ? "text-accent" : "text-primary")} />
+        <span className={cn("grid size-10 place-items-center rounded-xl", popular ? "bg-primary-foreground/10 text-accent" : "bg-secondary text-primary")}>
+          <Gauge className="size-5" />
+        </span>
       </div>
-      <p className="mt-4 font-display text-6xl font-bold tracking-tight">
+      <p className="mt-5 font-display text-7xl font-extrabold leading-none tracking-[-0.06em]">
         {pkg.speedMbps}
-        <span className="ml-1 text-2xl font-semibold">Mbps</span>
+        <span className="ml-1 text-xl font-bold tracking-tight">Mbps</span>
       </p>
-      <p className="mt-5 flex items-baseline gap-1">
-        <span className="text-2xl font-bold">{formatRupiah(pkg.pricePerMonth)}</span>
-        <span className={cn("text-sm", popular ? "text-ink-muted" : "text-muted-foreground")}>/bulan</span>
+      <div className={cn("my-6 h-px", popular ? "bg-primary-foreground/15" : "bg-border")} />
+      <p className="flex items-baseline gap-1">
+        <span className="font-display text-3xl font-extrabold">{formatRupiah(pkg.pricePerMonth)}</span>
+        <span className={cn("text-sm", popular ? "text-primary-foreground/65" : "text-muted-foreground")}>/bulan</span>
       </p>
-      <p className={cn("mt-3 text-sm leading-relaxed", popular ? "text-ink-muted" : "text-muted-foreground")}>
+      <p className={cn("mt-3 min-h-10 text-sm leading-relaxed", popular ? "text-primary-foreground/75" : "text-muted-foreground")}>
         {pkg.idealFor} · {pkg.devices}
       </p>
-      <ul className="mt-6 space-y-2.5 text-sm">
+      <ul className="mt-6 space-y-3 text-sm font-medium">
         {PACKAGE_INCLUDES.map((item) => (
           <li key={item} className="flex items-center gap-2.5">
             <span
               className={cn(
-                "grid size-5 place-items-center rounded-full",
+                "grid size-5 shrink-0 place-items-center rounded-full",
                 popular ? "bg-accent text-accent-foreground" : "bg-secondary text-primary",
               )}
             >
@@ -55,7 +58,11 @@ export function PackageCard({ pkg }: { pkg: Package }) {
         message={packageMessage(pkg)}
         label="Pilih paket ini"
         variant={popular ? "inverse" : "hero"}
-        className="mt-8 w-full"
+        className="group mt-8 w-full"
+      />
+      <ArrowUpRight
+        className={cn("absolute bottom-8 right-8 hidden size-5", popular ? "text-primary-foreground/50" : "text-primary/40")}
+        aria-hidden="true"
       />
     </div>
   );

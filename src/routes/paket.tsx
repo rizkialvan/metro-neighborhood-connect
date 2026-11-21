@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Infinity as InfinityIcon, MessageCircle, Router, Wrench } from "lucide-react";
+import { Infinity as InfinityIcon, MessageCircle, Router, Wrench, Zap } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
 import { Faq } from "@/components/site/faq";
 import { PackageCard } from "@/components/site/package-card";
@@ -48,15 +48,19 @@ const FAQ_ITEMS = [
 function PaketPage() {
   return (
     <>
-      <section className="bg-hero">
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:pt-20">
+      <section className="relative overflow-hidden bg-hero">
+        <div className="bg-grid-light absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-14 md:pt-20">
           <SectionHeading
             center
             eyebrow="Paket & harga"
-            title="Harga jelas, internet lancar."
+            title="Speed naik, harga tetap masuk akal."
             description={`Tiga pilihan paket ${SITE.name}. Semua unlimited dan dibayar per bulan.`}
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
+          <p className="mx-auto mt-5 flex w-fit -rotate-2 items-center gap-2 rounded-xl bg-accent px-4 py-2 font-display text-sm font-extrabold uppercase tracking-wide text-accent-foreground shadow-soft">
+            <Zap className="size-4 fill-current" /> Pilih yang paling cocok
+          </p>
+          <div className="mt-14 grid gap-7 md:grid-cols-3">
             {PACKAGES.map((pkg) => (
               <PackageCard key={pkg.id} pkg={pkg} />
             ))}
@@ -64,21 +68,24 @@ function PaketPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <SectionHeading eyebrow="Sudah termasuk" title="Semua paket mendapatkan ini." />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {INCLUDED.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-3xl border border-border bg-card p-6 shadow-soft">
-              <Icon className="size-6 text-primary" />
-              <h3 className="mt-4 font-bold">{title}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{text}</p>
+      <section className="mx-auto max-w-7xl px-5 py-20 md:py-24">
+        <SectionHeading eyebrow="Sudah termasuk" title="Satu harga, semua ini kebagian." />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {INCLUDED.map(({ icon: Icon, title, text }, index) => (
+            <div key={title} className="group rounded-[1.75rem] border-2 border-foreground/10 bg-card p-6 shadow-soft transition-transform hover:-translate-y-1">
+              <span className="grid size-12 place-items-center rounded-2xl bg-secondary text-primary transition-transform group-hover:-rotate-6">
+                <Icon className="size-5" />
+              </span>
+              <p className="mt-5 text-xs font-extrabold text-primary">0{index + 1}</p>
+              <h3 className="mt-1 text-lg font-extrabold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 lg:grid-cols-[1fr_1.4fr]">
-        <SectionHeading eyebrow="Seputar paket" title="Bingung pilih paket?" />
+      <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 md:pb-24 lg:grid-cols-[1fr_1.4fr]">
+        <SectionHeading eyebrow="Seputar paket" title="Bingung pilih paket?" description="Cek jawaban singkat ini atau langsung tanya tim kami." />
         <Faq items={FAQ_ITEMS} />
       </section>
 

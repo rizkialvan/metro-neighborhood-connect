@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  ArrowUpRight,
   Headphones,
   Infinity as InfinityIcon,
   MapPin,
@@ -8,6 +9,8 @@ import {
   ReceiptText,
   Router,
   ShieldCheck,
+  Sparkles,
+  Wifi,
   Wrench,
   Zap,
 } from "lucide-react";
@@ -18,6 +21,7 @@ import { Faq } from "@/components/site/faq";
 import { PackageCard } from "@/components/site/package-card";
 import { SectionHeading } from "@/components/site/section-heading";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
+import { cn } from "@/lib/utils";
 import { AREAS, PACKAGES, SITE, formatRupiah } from "@/lib/site";
 
 const startingPrice = Math.min(...PACKAGES.map((p) => p.pricePerMonth));
@@ -72,6 +76,8 @@ const STEPS = [
   { icon: Router, title: "Langsung online", text: "Teknisi memasang router dan memastikan WiFi lancar." },
 ];
 
+const TICKER_ITEMS = ["Unlimited tanpa FUP", "Harga transparan", "Teknisi lokal", "Daftar lewat WhatsApp"];
+
 const FAQ_ITEMS = [
   {
     q: "Apakah internetnya benar-benar unlimited?",
@@ -94,107 +100,157 @@ const FAQ_ITEMS = [
 function Index() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-hero">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-12 md:grid-cols-[1.05fr_1fr] md:pt-20">
+      <section className="relative overflow-hidden bg-ink text-ink-foreground">
+        <div className="bg-grid-dark absolute inset-0 opacity-70" aria-hidden="true" />
+        <div className="absolute -right-24 -top-24 size-96 rounded-full bg-primary/35 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-28 left-1/3 size-72 rounded-full bg-primary-glow/15 blur-3xl" aria-hidden="true" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-12 md:grid-cols-[1.08fr_0.92fr] md:pb-28 md:pt-16 lg:gap-20">
           <div className="fade-up space-y-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground shadow-soft">
-              <span className="live-dot size-2 rounded-full bg-success" />
-              Melayani {AREAS.join(" & ")}
+            <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/15 bg-ink-foreground/5 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.13em] text-ink-foreground backdrop-blur sm:text-xs">
+              <span className="live-dot size-2 rounded-full bg-accent" />
+              Wifi lokal, rasa premium
             </span>
-            <h1 className="text-balance-tight text-[2.75rem] font-bold md:text-6xl">
-              Internet rumah yang <span className="text-primary">stabil</span>, tanpa ribet.
-            </h1>
-            <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
-              Mulai {formatRupiah(startingPrice)}/bulan. Unlimited tanpa FUP, dipasang teknisi lokal, dan dibantu
-              langsung lewat WhatsApp.
-            </p>
+            <div className="space-y-5">
+              <h1 className="text-balance-tight text-[3.35rem] font-extrabold leading-[0.94] sm:text-6xl lg:text-[5.25rem]">
+                WiFi ngebut.
+                <span className="mt-2 block text-accent">Harga kalem.</span>
+              </h1>
+              <p className="max-w-lg text-base leading-relaxed text-ink-muted sm:text-lg">
+                Internet rumah unlimited mulai {formatRupiah(startingPrice)}/bulan. Dipasang teknisi lokal,
+                dibantu langsung lewat WhatsApp.
+              </p>
+            </div>
             <div className="flex flex-wrap gap-3">
-              <WhatsAppButton />
-              <Button asChild variant="soft" size="xl">
+              <WhatsAppButton label="Gas, pasang WiFi" />
+              <Button asChild variant="inverse" size="xl">
                 <Link to="/paket">
-                  Lihat paket <ArrowRight />
+                  Cek paket <ArrowUpRight />
                 </Link>
               </Button>
             </div>
-            <ul className="flex flex-wrap gap-x-6 gap-y-3 pt-2 text-sm font-medium text-muted-foreground">
+            <ul className="flex flex-wrap gap-x-5 gap-y-3 border-t border-ink-foreground/15 pt-6 text-xs font-semibold text-ink-muted sm:text-sm">
               <li className="flex items-center gap-2">
-                <InfinityIcon className="size-4 text-primary" /> Unlimited tanpa FUP
+                <InfinityIcon className="size-4 text-accent" /> Unlimited tanpa FUP
               </li>
               <li className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-primary" /> Harga jelas
+                <ShieldCheck className="size-4 text-accent" /> Harga jelas
               </li>
               <li className="flex items-center gap-2">
-                <Wrench className="size-4 text-primary" /> Teknisi lokal
+                <Wrench className="size-4 text-accent" /> Teknisi lokal
               </li>
             </ul>
           </div>
 
-          <div className="relative fade-up [animation-delay:150ms]">
+          <div className="fade-up relative mx-auto w-full max-w-md [animation-delay:150ms] md:max-w-none">
+            <div className="absolute inset-4 rotate-6 rounded-[2.25rem] bg-accent" aria-hidden="true" />
+            <div className="absolute -inset-2 -rotate-3 rounded-[2.5rem] border border-primary-glow/40" aria-hidden="true" />
             <img
               src={heroImage}
               alt="Keluarga bersantai di rumah menggunakan WiFi Metro Network"
               width={1536}
               height={1024}
-              className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-float md:aspect-[5/6]"
+              className="relative aspect-[4/5] w-full rotate-2 rounded-[2rem] border-2 border-ink-foreground/15 object-cover object-center shadow-float sm:aspect-[5/6]"
             />
-            <div className="absolute -left-4 top-8 flex items-center gap-3 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-float backdrop-blur md:-left-8">
+            <div className="absolute -left-2 top-7 -rotate-6 rounded-2xl bg-accent px-4 py-3 text-accent-foreground shadow-float sm:-left-5">
+              <p className="flex items-center gap-2 font-display text-lg font-extrabold uppercase tracking-tight">
+                <Sparkles className="size-5" /> Anti lemot
+              </p>
+            </div>
+            <div className="absolute -bottom-6 -left-2 flex items-center gap-3 rounded-2xl border-2 border-foreground/10 bg-card px-4 py-3 text-foreground shadow-float sm:-left-6">
               <span className="grid size-10 place-items-center rounded-xl bg-secondary text-primary">
-                <Zap className="size-5" />
+                <Wifi className="size-5" />
               </span>
               <div>
-                <p className="text-xs text-muted-foreground">Status jaringan</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Status jaringan</p>
                 <p className="flex items-center gap-1.5 text-sm font-bold">
                   <span className="live-dot size-2 rounded-full bg-success" /> Online & stabil
                 </p>
               </div>
             </div>
-            <div className="absolute -bottom-5 right-4 rounded-2xl bg-ink px-5 py-4 text-ink-foreground shadow-float md:-right-6">
-              <p className="text-xs text-ink-muted">Paket mulai</p>
-              <p className="font-display text-2xl font-bold">
+            <div className="absolute -bottom-5 right-1 rotate-3 rounded-2xl bg-primary px-5 py-4 text-primary-foreground shadow-float sm:-right-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-primary-foreground/70">Mulai dari</p>
+              <p className="font-display text-2xl font-extrabold">
                 {formatRupiah(startingPrice)}
-                <span className="text-sm font-medium text-ink-muted">/bln</span>
+                <span className="text-sm font-medium text-primary-foreground/70">/bln</span>
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <SectionHeading
-          eyebrow="Kenapa Metro Network"
-          title="Dibuat untuk rumah yang butuh internet andal setiap hari."
-        />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {BENEFITS.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-3xl border border-border bg-card p-6 shadow-soft">
-              <span className="grid size-11 place-items-center rounded-2xl bg-secondary text-primary">
-                <Icon className="size-5" />
+      <div className="overflow-hidden border-y-2 border-foreground/10 bg-accent py-3.5 text-accent-foreground" aria-label="Keunggulan Metro Network">
+        <div className="marquee-track flex">
+          {[0, 1].map((group) => (
+            <div key={group} className="flex shrink-0 items-center" aria-hidden={group === 1}>
+              {TICKER_ITEMS.map((item) => (
+                <span key={`${group}-${item}`} className="flex items-center font-display text-sm font-extrabold uppercase tracking-wide sm:text-base">
+                  <span className="px-6 sm:px-9">{item}</span>
+                  <Zap className="size-4 fill-current" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 md:py-24">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <SectionHeading
+            eyebrow="Kenapa Metro Network"
+            title="Internet andal, tanpa bikin dompet tegang."
+          />
+          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground md:text-right">
+            Semua yang rumah Anda butuhkan, dengan layanan yang gampang dihubungi.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {BENEFITS.map(({ icon: Icon, title, text }, index) => (
+            <div
+              key={title}
+              className={cn(
+                "group rounded-[1.75rem] border-2 p-6 transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-1",
+                index === 0
+                  ? "border-primary bg-primary text-primary-foreground shadow-elegant"
+                  : "border-foreground/10 bg-card shadow-soft",
+              )}
+            >
+              <span
+                className={cn(
+                  "grid size-12 place-items-center rounded-2xl transition-transform group-hover:-rotate-6",
+                  index === 0 ? "bg-accent text-accent-foreground" : "bg-secondary text-primary",
+                )}
+              >
+                <Icon className="size-5" strokeWidth={2.5} />
               </span>
-              <h3 className="mt-5 text-lg font-bold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              <p className={cn("mt-6 text-xs font-bold", index === 0 ? "text-primary-foreground/65" : "text-primary")}>
+                0{index + 1}
+              </p>
+              <h3 className="mt-1 text-xl font-extrabold">{title}</h3>
+              <p className={cn("mt-2 text-sm leading-relaxed", index === 0 ? "text-primary-foreground/75" : "text-muted-foreground")}>
+                {text}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Packages */}
-      <section className="bg-muted/60 py-20">
-        <div className="mx-auto max-w-6xl px-5">
+      <section className="relative overflow-hidden border-y-2 border-foreground/5 bg-secondary/60 py-20 md:py-24">
+        <div className="bg-grid-light absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-7xl px-5">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Paket & harga"
-              title="Pilih kecepatan sesuai kebutuhan rumah Anda."
+              title="Pilih speed-mu. Sisanya santai."
               description="Semua paket unlimited, harga per bulan, tanpa kontrak yang bikin pusing."
             />
-            <Button asChild variant="link" className="px-0 text-base font-semibold">
+            <Button asChild variant="link" className="self-start px-0 text-base font-bold md:self-auto">
               <Link to="/paket">
                 Bandingkan paket <ArrowRight />
               </Link>
             </Button>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-14 grid gap-7 md:grid-cols-3">
             {PACKAGES.map((pkg) => (
               <PackageCard key={pkg.id} pkg={pkg} />
             ))}
@@ -202,24 +258,23 @@ function Index() {
         </div>
       </section>
 
-      {/* Coverage + steps */}
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:py-24 lg:grid-cols-2">
         <div>
           <SectionHeading
             eyebrow="Area layanan"
-            title="Sudah tersedia di lingkungan Anda."
+            title="Internet lokal, bantuan nggak jauh-jauh."
             description="Jaringan kami sudah menjangkau area berikut. Di dekat sana? Chat saja, kami bantu cek."
           />
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {AREAS.map((area) => (
-              <div key={area} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-soft">
-                <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {AREAS.map((area, index) => (
+              <div key={area} className="rounded-3xl border-2 border-foreground/10 bg-card p-5 shadow-soft transition-transform hover:-rotate-1">
+                <span className={cn("grid size-11 place-items-center rounded-2xl", index === 0 ? "bg-accent text-accent-foreground" : "bg-secondary text-primary")}>
                   <MapPin className="size-5" />
                 </span>
-                <div>
-                  <p className="font-semibold">{area}</p>
-                  <p className="text-xs text-muted-foreground">Siap dipasang</p>
-                </div>
+                <p className="mt-4 font-display text-lg font-extrabold">{area}</p>
+                <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                  <span className="size-1.5 rounded-full bg-success" /> Siap dipasang
+                </p>
               </div>
             ))}
           </div>
@@ -228,14 +283,14 @@ function Index() {
           <SectionHeading eyebrow="Cara berlangganan" title="Tiga langkah, langsung online." />
           <ol className="mt-8 space-y-4">
             {STEPS.map(({ icon: Icon, title, text }, i) => (
-              <li key={title} className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-primary text-primary-foreground">
+              <li key={title} className="group flex gap-4 rounded-3xl border-2 border-foreground/10 bg-card p-5 shadow-soft transition-colors hover:border-primary/30">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-primary text-primary-foreground transition-transform group-hover:rotate-6">
                   <Icon className="size-5" />
                 </span>
                 <div>
-                  <p className="text-xs font-bold text-primary">Langkah {i + 1}</p>
-                  <p className="font-semibold">{title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-primary">Langkah {i + 1}</p>
+                  <p className="mt-0.5 font-display text-lg font-extrabold">{title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
                 </div>
               </li>
             ))}
@@ -243,11 +298,10 @@ function Index() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 lg:grid-cols-[1fr_1.4fr]">
+      <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 md:pb-24 lg:grid-cols-[1fr_1.4fr]">
         <SectionHeading
           eyebrow="Pertanyaan umum"
-          title="Yang sering ditanyakan calon pelanggan."
+          title="Masih ada yang nyangkut di pikiran?"
           description="Masih ada yang mau ditanyakan? Tim kami siap jawab lewat WhatsApp."
         />
         <Faq items={FAQ_ITEMS} />

@@ -10,16 +10,16 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+    <header className="sticky top-0 z-40 border-b-2 border-foreground/5 bg-background/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-5">
         <Logo />
-        <nav className="flex items-center gap-1 text-sm font-medium">
+        <nav className="flex items-center gap-1 rounded-full border border-foreground/5 bg-card p-1 text-sm font-semibold shadow-soft">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               activeOptions={{ exact: true }}
-              className={`${item.mobile ? "" : "hidden sm:inline-block "}rounded-full px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-secondary-foreground`}
+              className={`${item.mobile ? "" : "hidden sm:inline-block "}rounded-full px-3 py-1.5 text-muted-foreground transition-all hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-accent-foreground sm:px-4`}
             >
               {item.label}
             </Link>
