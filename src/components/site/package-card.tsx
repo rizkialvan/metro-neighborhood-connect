@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check, Gauge } from "lucide-react";
-import { PACKAGE_INCLUDES, formatRupiah, packageMessage, type Package } from "@/lib/site";
+import { INSTALL_FEE, PACKAGE_INCLUDES, formatRupiah, packageMessage, type Package } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { WhatsAppButton } from "./whatsapp-button";
 
@@ -36,6 +36,24 @@ export function PackageCard({ pkg }: { pkg: Package }) {
         <span className="font-display text-3xl font-extrabold">{formatRupiah(pkg.pricePerMonth)}</span>
         <span className={cn("text-sm", popular ? "text-primary-foreground/65" : "text-muted-foreground")}>/bulan</span>
       </p>
+      <p className={cn("mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold", popular ? "text-primary-foreground/75" : "text-muted-foreground")}>
+        Biaya pasang
+        {INSTALL_FEE.promoActive ? (
+          <>
+            <s className={popular ? "text-primary-foreground/50" : "text-muted-foreground/70"}>{formatRupiah(INSTALL_FEE.normal)}</s>
+            <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-extrabold tracking-wide text-accent-foreground">
+              {formatRupiah(INSTALL_FEE.promo)}
+            </span>
+          </>
+        ) : (
+          <span className="font-extrabold">{formatRupiah(INSTALL_FEE.normal)}</span>
+        )}
+      </p>
+      {INSTALL_FEE.promoActive && (
+        <p className={cn("mt-1 text-[11px] font-bold uppercase tracking-[0.12em]", popular ? "text-accent" : "text-primary")}>
+          Promo {INSTALL_FEE.promoShort}
+        </p>
+      )}
       <p className={cn("mt-3 min-h-10 text-sm leading-relaxed", popular ? "text-primary-foreground/75" : "text-muted-foreground")}>
         {pkg.idealFor} · {pkg.devices}
       </p>

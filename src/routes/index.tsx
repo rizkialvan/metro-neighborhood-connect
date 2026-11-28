@@ -22,7 +22,7 @@ import { PackageCard } from "@/components/site/package-card";
 import { SectionHeading } from "@/components/site/section-heading";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { cn } from "@/lib/utils";
-import { AREAS, PACKAGES, SITE, formatRupiah } from "@/lib/site";
+import { AREAS, INSTALL_FEE, PACKAGES, SITE, formatRupiah } from "@/lib/site";
 
 const startingPrice = Math.min(...PACKAGES.map((p) => p.pricePerMonth));
 
@@ -33,12 +33,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Internet rumah unlimited untuk Perum Metro Cikopo dan Kampung Tegal Jati. Paket 20–40 Mbps mulai Rp160.000/bulan, daftar cukup lewat WhatsApp.",
+          "Internet rumah unlimited untuk Perum Metro Cikopo dan Kampung Tegal Jati. Paket 20–40 Mbps mulai Rp160.000/bulan, biaya pasang Rp350.000 — promo Desember Rp199.000. Daftar cukup lewat WhatsApp.",
       },
       { property: "og:title", content: "Metro Network — WiFi Rumah Stabil & Terjangkau" },
       {
         property: "og:description",
-        content: "Paket WiFi 20–40 Mbps mulai Rp160.000/bulan. Daftar langsung via WhatsApp.",
+        content: "Paket WiFi 20–40 Mbps mulai Rp160.000/bulan. Biaya pasang promo Desember Rp199.000 (normal Rp350.000). Daftar langsung via WhatsApp.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -76,7 +76,13 @@ const STEPS = [
   { icon: Router, title: "Langsung online", text: "Teknisi memasang router dan memastikan WiFi lancar." },
 ];
 
-const TICKER_ITEMS = ["Unlimited tanpa FUP", "Harga transparan", "Teknisi lokal", "Daftar lewat WhatsApp"];
+const TICKER_ITEMS = [
+  "Unlimited tanpa FUP",
+  "Harga transparan",
+  ...(INSTALL_FEE.promoActive ? [`Biaya pasang ${formatRupiah(INSTALL_FEE.promo)}`] : []),
+  "Teknisi lokal",
+  "Daftar lewat WhatsApp",
+];
 
 const FAQ_ITEMS = [
   {
@@ -86,6 +92,12 @@ const FAQ_ITEMS = [
   {
     q: "Daerah mana saja yang sudah bisa dipasang?",
     a: `Saat ini kami melayani ${AREAS.join(" dan ")}. Kalau rumah Anda di sekitar area tersebut, chat kami untuk dicek.`,
+  },
+  {
+    q: "Berapa biaya pasangnya?",
+    a: INSTALL_FEE.promoActive
+      ? `Biaya pasang normal ${formatRupiah(INSTALL_FEE.normal)} untuk semua paket. Khusus ${INSTALL_FEE.promoName} (${INSTALL_FEE.promoPeriod}), biaya pasang jadi ${formatRupiah(INSTALL_FEE.promo)}. Biaya ini sekali bayar di awal, terpisah dari tagihan bulanan.`
+      : `Biaya pasang ${formatRupiah(INSTALL_FEE.normal)} untuk semua paket, sekali bayar di awal dan terpisah dari tagihan bulanan.`,
   },
   {
     q: "Bagaimana cara pembayarannya?",
@@ -129,6 +141,17 @@ function Index() {
                 </Link>
               </Button>
             </div>
+            {INSTALL_FEE.promoActive && (
+              <p className="flex flex-wrap items-center gap-2 rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 text-xs font-bold sm:text-sm">
+                <Sparkles className="size-4 shrink-0 text-accent" />
+                <span>{INSTALL_FEE.promoName}: biaya pasang</span>
+                <s className="font-semibold text-ink-muted">{formatRupiah(INSTALL_FEE.normal)}</s>
+                <span className="rounded-full bg-accent px-2.5 py-0.5 font-extrabold text-accent-foreground">
+                  {formatRupiah(INSTALL_FEE.promo)}
+                </span>
+                <span className="font-semibold text-ink-muted">untuk semua paket · s.d. 31 Des 2026</span>
+              </p>
+            )}
             <ul className="flex flex-wrap gap-x-5 gap-y-3 border-t border-ink-foreground/15 pt-6 text-xs font-semibold text-ink-muted sm:text-sm">
               <li className="flex items-center gap-2">
                 <InfinityIcon className="size-4 text-accent" /> Unlimited tanpa FUP

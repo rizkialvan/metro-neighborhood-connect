@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PACKAGES, formatRupiah, packageMessage, whatsappLink } from "./site";
+import { INSTALL_FEE, PACKAGES, activeInstallFee, formatRupiah, packageMessage, whatsappLink } from "./site";
 
 describe("Metro Network site rules", () => {
   it("sends WhatsApp sign-ups to 085156780107", () => {
@@ -21,6 +21,16 @@ describe("Metro Network site rules", () => {
   it("pre-fills the chosen package in the WhatsApp message", () => {
     const pkg = PACKAGES[1]!;
     expect(decodeURIComponent(whatsappLink(packageMessage(pkg)))).toContain("30 Mbps (Rp200.000/bulan)");
+  });
+
+  it("charges Rp350.000 install for all packages, Rp199.000 during the December promo", () => {
+    expect(INSTALL_FEE.normal).toBe(350_000);
+    expect(INSTALL_FEE.promo).toBe(199_000);
+    expect(INSTALL_FEE.promoActive).toBe(true);
+    expect(activeInstallFee).toBe(199_000);
+    const msg = decodeURIComponent(whatsappLink(packageMessage(PACKAGES[0]!)));
+    expect(msg).toContain("Rp199.000");
+    expect(msg).toContain("Rp350.000");
   });
 });
 

@@ -47,6 +47,23 @@ export const PACKAGES: Package[] = [
   },
 ];
 
+/**
+ * Biaya pasang (sekali bayar, berlaku untuk semua paket).
+ * Promo Desember 2026: Rp199.000 dari normal Rp350.000.
+ * Saat promo berakhir, set promoActive = false — seluruh halaman ikut menyesuaikan.
+ */
+export const INSTALL_FEE = {
+  normal: 350_000,
+  promo: 199_000,
+  promoActive: true,
+  promoName: "Promo Desember",
+  promoPeriod: "1–31 Desember 2026",
+  promoShort: "s.d. 31 Des 2026",
+} as const;
+
+/** Biaya pasang yang sedang berlaku. */
+export const activeInstallFee: number = INSTALL_FEE.promoActive ? INSTALL_FEE.promo : INSTALL_FEE.normal;
+
 export const PACKAGE_INCLUDES = [
   "Unlimited tanpa FUP",
   "Router WiFi dipinjamkan",
@@ -63,7 +80,11 @@ export function whatsappLink(message?: string): string {
 }
 
 export function packageMessage(pkg: Package): string {
-  return `Halo ${SITE.name}, saya mau daftar paket ${pkg.label} ${pkg.speedMbps} Mbps (${formatRupiah(pkg.pricePerMonth)}/bulan). Apakah alamat saya sudah terjangkau?`;
+  const fee =
+    INSTALL_FEE.promoActive
+      ? ` Biaya pasang ${INSTALL_FEE.promoName} ${formatRupiah(INSTALL_FEE.promo)} (normal ${formatRupiah(INSTALL_FEE.normal)}).`
+      : ` Biaya pasang ${formatRupiah(INSTALL_FEE.normal)}.`;
+  return `Halo ${SITE.name}, saya mau daftar paket ${pkg.label} ${pkg.speedMbps} Mbps (${formatRupiah(pkg.pricePerMonth)}/bulan).${fee} Apakah alamat saya sudah terjangkau?`;
 }
 
 export const DEFAULT_MESSAGE = `Halo ${SITE.name}, saya mau tanya soal pemasangan WiFi di rumah saya.`;
